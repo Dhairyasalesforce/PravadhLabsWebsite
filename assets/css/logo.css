@@ -1,0 +1,81 @@
+/* New Pravadh logo (Dec 2026). Letters use currentColor. */
+.logo .pv-logo { display: block; height: 30px; width: 122px; aspect-ratio: 447.2 / 110; color: #FFFFFF; }
+html[data-theme="light"] .logo .pv-logo { color: #071430; }
+.fx-brand .logo .pv-logo { height: 30px; width: 122px; }
+@media (max-width: 720px) { .logo .pv-logo { height: 26px; width: 106px; } }
+
+/* Footer copy is static: no load animation */
+.pv-static .pv-l, .pv-static .pv-tick, .pv-static .pv-dot {
+  animation: none !important; opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important;
+}
+
+/* While the one-time reveal runs, hide the header logo; the reveal "places" it */
+html.pv-revealing .site-header .logo .pv-logo { visibility: hidden; }
+
+/* ---------- One-time ribbon-cutting reveal ---------- */
+.pvr {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  background: radial-gradient(ellipse at center, #0d2150 0%, #071430 70%);
+  color: #FFFFFF; font-family: Inter, Poppins, system-ui, sans-serif;
+  opacity: 0; transition: opacity .45s ease, background-color .6s ease;
+}
+.pvr.is-in { opacity: 1; }
+.pvr.is-placing { background: transparent; }
+.pvr.is-placing .pvr-cap, .pvr.is-placing .pvr-skip { opacity: 0; }
+.pvr.is-out { opacity: 0; pointer-events: none; }
+
+.pvr-cap {
+  font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: #FD9E01;
+  min-height: 1.4em; transition: opacity .35s ease;
+}
+.pvr-stage { position: relative; width: min(82vw, 460px); height: 190px; }
+
+/* Old logo */
+.pvr-old { position: absolute; inset: 0 0 60px 0; display: flex; align-items: center; justify-content: center;
+  transition: opacity .5s ease, transform .6s cubic-bezier(.5,0,.75,0), filter .5s ease; }
+.pvr-old svg { width: 78%; height: auto; aspect-ratio: 224 / 52; }
+.pvr.is-cut .pvr-old { opacity: 0; transform: scale(.82) translateY(14px); filter: blur(3px); }
+
+/* Ribbon: two halves meeting in the middle */
+.pvr-ribbon { position: absolute; left: -8%; right: -8%; top: 78%; height: 20px; margin-top: -10px; pointer-events: none; }
+.pvr-half {
+  position: absolute; top: 0; height: 100%; width: 50%;
+  background: repeating-linear-gradient(90deg, #FD9E01 0 22px, #ffb733 22px 26px);
+  box-shadow: 0 4px 14px rgba(0,0,0,.35);
+  transition: transform 1s cubic-bezier(.4,0,.8,.6), opacity 1s ease;
+}
+.pvr-half.l { left: 0; border-radius: 3px 0 0 3px; transform-origin: 0 50%; }
+.pvr-half.r { right: 0; border-radius: 0 3px 3px 0; transform-origin: 100% 50%; }
+.pvr.is-cut .pvr-half.l { transform: rotate(-38deg) translateY(160px); opacity: 0; }
+.pvr.is-cut .pvr-half.r { transform: rotate(38deg) translateY(160px); opacity: 0; }
+
+/* Scissors */
+.pvr-sc { position: absolute; top: 78%; left: -14%; width: 64px; height: 64px; margin-top: -32px;
+  transition: left .8s cubic-bezier(.3,.7,.3,1), opacity .4s ease; z-index: 2; }
+.pvr.is-scissors .pvr-sc { left: calc(50% - 32px); }
+.pvr.is-cut .pvr-sc { opacity: 0; transition-delay: .25s; }
+.pvr-sc .b1, .pvr-sc .b2 { transform-origin: 32px 32px; transition: transform .16s ease; }
+.pvr-sc .b1 { transform: rotate(-16deg); }
+.pvr-sc .b2 { transform: rotate(16deg); }
+.pvr.is-snip .pvr-sc .b1, .pvr.is-snip .pvr-sc .b2 { transform: rotate(0deg); }
+
+/* Confetti */
+.pvr-bits { position: absolute; left: 50%; top: 78%; width: 0; height: 0; }
+.pvr-bits i { position: absolute; width: 7px; height: 11px; border-radius: 2px; opacity: 0; }
+.pvr.is-cut .pvr-bits i { animation: pvrBit 1.1s cubic-bezier(.2,.7,.4,1) forwards; }
+@keyframes pvrBit {
+  0% { opacity: 1; transform: translate(0,0) rotate(0); }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); }
+}
+
+/* New logo */
+.pvr-new { position: absolute; inset: 0 0 60px 0; display: flex; align-items: center; justify-content: center; }
+.pvr-new svg { width: 78%; height: auto; aspect-ratio: 447.2 / 110; color: #FFFFFF; transform-origin: 0 0; }
+
+.pvr-skip {
+  position: absolute; right: 20px; bottom: 20px; font: 500 13px Inter, system-ui, sans-serif;
+  color: rgba(255,255,255,.75); background: transparent; border: 1px solid rgba(255,255,255,.3);
+  border-radius: 999px; padding: 8px 16px; cursor: pointer; transition: opacity .3s ease;
+}
+.pvr-skip:hover { color: #fff; border-color: #fff; }
