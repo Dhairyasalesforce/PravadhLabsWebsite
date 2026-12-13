@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pravadh logo load animation</title>
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#071430;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;transition:background .3s,color .3s}
+body.light{background:#F3F4F6;color:#071430}
+.stage{width:min(80vw,560px)}
+.stage svg{width:100%;height:auto;display:block}
+.bar{display:flex;gap:12px}
+button{font:500 15px Inter,system-ui,sans-serif;padding:10px 18px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button.primary{background:#FD9E01;border-color:#FD9E01;color:#1A1200}
+.note{font-size:13px;opacity:.6}
+</style></head><body>
+<!-- Drop-in: copy the <svg class="pv"> below into your header. Letters use currentColor, so they follow your text colour. -->
+<div class="stage" id="stage"><svg class="pv" viewBox="0 18 447.2 110" role="img" aria-label="Pravadh"><style>
+.pv{--pv-amber:#FD9E01}
+.pv .pv-l{opacity:0;transform:translateY(10px);transform-box:fill-box;animation:pvIn .55s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*70ms)}
+.pv .pv-tick{opacity:0;stroke-dasharray:92.0;stroke-dashoffset:92.0;animation:pvDraw .5s cubic-bezier(.65,0,.35,1) .62s forwards}
+.pv .pv-dot{transform:scale(0);transform-box:fill-box;transform-origin:center;animation:pvPop .5s cubic-bezier(.3,1.6,.5,1) 1.12s forwards}
+@keyframes pvIn{to{opacity:1;transform:none}}
+@keyframes pvDraw{from{opacity:1}to{opacity:1;stroke-dashoffset:0}}
+@keyframes pvPop{to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pv .pv-l,.pv .pv-tick,.pv .pv-dot{animation:none;opacity:1;transform:none;stroke-dashoffset:0;opacity:1}}</style><g fill="currentColor"><g class="pv-l" style="--i:0"><path transform="translate(10.00 100) scale(0.04883 -0.04883)" d="M128 -418H428V179H437C479 89 571 -19 754 -19C1012 -19 1209 185 1209 557C1209 939 1004 1132 756 1132C566 1132 478 1019 437 930H423V1118H128ZM662 222C509 222 421 356 421 558C421 761 508 892 662 892C819 892 902 754 902 558C902 361 818 222 662 222Z"/></g><g class="pv-l" style="--i:1"><path transform="translate(73.04 100) scale(0.04883 -0.04883)" d="M128 0H428V636C428 775 529 870 667 870C711 870 770 863 797 855V1123C770 1129 731 1133 700 1133C574 1133 471 1061 430 923H418V1118H128Z"/></g><g class="pv-l" style="--i:2"><path transform="translate(113.76 100) scale(0.04883 -0.04883)" d="M440 -22C605 -22 713 51 767 155H777V0H1061V753C1061 1024 827 1132 587 1132C337 1132 157 1021 100 827L375 781C399 853 470 910 586 910C698 910 761 856 761 761V756C761 683 682 675 490 656C270 635 68 563 68 313C68 92 227 -22 440 -22ZM525 189C426 189 356 234 356 321C356 411 430 454 541 470C607 479 726 495 763 521V400C763 282 665 189 525 189Z"/></g><g class="pv-l" style="--i:3"><path transform="translate(236.78 100) scale(0.04883 -0.04883)" d="M440 -22C605 -22 713 51 767 155H777V0H1061V753C1061 1024 827 1132 587 1132C337 1132 157 1021 100 827L375 781C399 853 470 910 586 910C698 910 761 856 761 761V756C761 683 682 675 490 656C270 635 68 563 68 313C68 92 227 -22 440 -22ZM525 189C426 189 356 234 356 321C356 411 430 454 541 470C607 479 726 495 763 521V400C763 282 665 189 525 189Z"/></g><g class="pv-l" style="--i:4"><path transform="translate(294.83 100) scale(0.04883 -0.04883)" d="M537 -19C719 -19 812 89 853 179H868V0H1163V1490H863V930H853C813 1019 725 1132 535 1132C287 1132 81 939 81 557C81 185 279 -19 537 -19ZM629 222C473 222 389 361 389 558C389 754 471 892 629 892C783 892 869 761 869 558C869 356 782 222 629 222Z"/></g><g class="pv-l" style="--i:5"><path transform="translate(357.87 100) scale(0.04883 -0.04883)" d="M428 647C428 795 517 881 645 881C771 881 847 798 847 659V0H1148V711C1148 973 995 1132 763 1132C597 1132 487 1050 422 904V1490H128V0H428Z"/></g></g><polyline class="pv-tick" points="177.85,77.07 198.00,98.00 232.63,45.41" fill="none" stroke="#FD9E01" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="pv-dot" cx="429.50" cy="92.25" r="7.75" fill="#FD9E01"/></svg></div>
+<div class="bar"><button class="primary" onclick="replay()">Replay</button><button onclick="document.body.classList.toggle('light')">Light / dark</button></div>
+<div class="note">Plays once on load, about 1.6 seconds. Respects reduced-motion settings.</div>
+<script>function replay(){const s=document.getElementById('stage');s.innerHTML=s.innerHTML;}</script>
+</body></html>
